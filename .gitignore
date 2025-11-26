@@ -50,11 +50,53 @@ db.sqlite3-journal
 .env
 .env.local
 
-# Model files (if too large, consider Git LFS)
-# Uncomment if model files are too large for GitHub
-# *.h5
-# *.weights
-# *.cfg
+# Large model files (excluded from Git - use Git LFS or external storage)
+*.h5
+*.weights
+*.cfg
+*.pth
+*.pt
+*.pb
+*.onnx
+*.tflite
+
+# Dataset directories
+**/dataset/
+**/datasets/
+dataset/
+datasets/
+
+# Media files (user uploads)
+media/
+media/**
+
+# Large video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Large image files (exclude only from dataset and media, keep assets)
+# Note: Small images in assets/static/img/ are kept
+**/dataset/**/*.jpg
+**/dataset/**/*.jpeg
+**/dataset/**/*.png
+**/dataset/**/*.gif
+media/**/*.jpg
+media/**/*.jpeg
+media/**/*.png
+
+# Archive files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Assets directory (static files - exclude if too large)
+# Uncomment if assets/ is too large:
+# assets/
 
 # Jupyter Notebook
 .ipynb_checkpoints
